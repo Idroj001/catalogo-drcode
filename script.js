@@ -473,3 +473,13 @@ document.addEventListener('keydown', (e) => {
 updateCartBadge();
 renderServices();
 renderContactServiceOptions();
+
+// Enlaces entrantes con ancla (#estaticos/#dinamicos/#bots): el scroll nativo
+// del navegador ocurre antes de que renderServices() cree las secciones, así
+// que reintentamos el scroll cuando el DOM ya está montado.
+if (location.hash) {
+  const target = document.querySelector(location.hash);
+  if (target) {
+    requestAnimationFrame(() => target.scrollIntoView({ behavior: 'smooth', block: 'start' }));
+  }
+}

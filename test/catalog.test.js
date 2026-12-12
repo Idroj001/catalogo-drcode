@@ -68,14 +68,26 @@ test('el 75% de descuento es real en todos los servicios', () => {
   });
 });
 
-test('el chatbot cuesta $20 con referencia de $80 y el resto de premium $30/$120', () => {
-  const chatbot = services.find(s => s.name.includes('Chatbot'));
-  assert.strictEqual(chatbot.basePrice, 20);
-  assert.strictEqual(chatbot.originalPrice, 80);
+test('el mínimo es $30 y lo que usa base de datos o backend vale $40', () => {
+  services.forEach(service => {
+    assert.ok(service.basePrice >= 30, `${service.name}: por debajo del mínimo de $30`);
+  });
 
-  const premium30 = services.filter(s => s.section === 'dinamicos' || s.name.includes('Automatizaciones'));
-  assert.strictEqual(premium30.length, 5);
-  premium30.forEach(service => {
+  const premium = services.filter(
+    service =>
+      service.section === 'dinamicos' ||
+      service.name.includes('Automatizaciones') ||
+      service.name.includes('Web corporativa'),
+  );
+  assert.strictEqual(premium.length, 6);
+  premium.forEach(service => {
+    assert.strictEqual(service.basePrice, 40, `${service.name}: basePrice`);
+    assert.strictEqual(service.originalPrice, 160, `${service.name}: originalPrice`);
+  });
+
+  const standard = services.filter(service => !premium.includes(service));
+  assert.strictEqual(standard.length, 5);
+  standard.forEach(service => {
     assert.strictEqual(service.basePrice, 30, `${service.name}: basePrice`);
     assert.strictEqual(service.originalPrice, 120, `${service.name}: originalPrice`);
   });
