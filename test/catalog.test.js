@@ -58,12 +58,12 @@ test('cada servicio declara los campos que muestra la tarjeta', () => {
   });
 });
 
-test('el 75% de descuento es real en todos los servicios', () => {
+test('el 50% de descuento es real en todos los servicios', () => {
   services.forEach(service => {
     assert.strictEqual(
       service.basePrice,
-      service.originalPrice * 0.25,
-      `${service.name}: el precio no es el 25% del de referencia`
+      service.originalPrice * 0.5,
+      `${service.name}: el precio no es el 50% del de referencia`
     );
   });
 });
@@ -82,14 +82,14 @@ test('el mínimo es $30 y lo que usa base de datos o backend vale $40', () => {
   assert.strictEqual(premium.length, 6);
   premium.forEach(service => {
     assert.strictEqual(service.basePrice, 40, `${service.name}: basePrice`);
-    assert.strictEqual(service.originalPrice, 160, `${service.name}: originalPrice`);
+    assert.strictEqual(service.originalPrice, 80, `${service.name}: originalPrice`);
   });
 
   const standard = services.filter(service => !premium.includes(service));
   assert.strictEqual(standard.length, 5);
   standard.forEach(service => {
     assert.strictEqual(service.basePrice, 30, `${service.name}: basePrice`);
-    assert.strictEqual(service.originalPrice, 120, `${service.name}: originalPrice`);
+    assert.strictEqual(service.originalPrice, 60, `${service.name}: originalPrice`);
   });
 });
 

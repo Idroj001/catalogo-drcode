@@ -16,7 +16,7 @@ brand
 Directo, técnico y cercano. Habla de entregables concretos y tiempos, no de "soluciones digitales". Sin em dashes. Precios siempre visibles en USD.
 
 ## Strategic principles
-1. El precio es el gancho: 75% de descuento de lanzamiento, mostrado con precio anterior tachado.
+1. El precio es el gancho: 50% de descuento de lanzamiento, mostrado con precio anterior tachado.
 2. Cero fricción: elegir servicio, marcar extras, subtotal en vivo, un botón a WhatsApp.
 3. Extras baratos y acumulables ($3–$12) para que el ticket suba sin sentirse caro.
 4. El paquete siempre debe ser más barato que contratar por separado.
